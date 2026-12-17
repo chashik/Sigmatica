@@ -19,7 +19,7 @@ of finite groups.
 
 | release | paper | functions (working names) |
 |---|---|---|
-| 0.1 | A. A. Chagochkin, V. I. Murashka, *Recognising σ-supersoluble permutation groups: a criterion without a chief series and least partitions* (manuscript, to be submitted to Vestsi NAN Belarusi, Physics and Mathematics Series) | strong σ-supersolubility without a chief series; least partitions for both classes; the supersoluble hypercentre; the σ-nilpotent residual |
+| 0.1 | A. A. Chagochkin, V. I. Murashka, *Recognising σ-supersoluble permutation groups: least partitions and a criterion without a chief series* (manuscript, to be submitted to Trudy Instituta Matematiki i Mekhaniki UrO RAN) | strong σ-supersolubility without a chief series; least partitions for both classes; the supersoluble hypercentre; the σ-nilpotent residual |
 | 1.0 | a second paper on the two classes of σ-supersoluble groups (in preparation) | one recognition for both classes once they are shown to coincide; tests through Sylow subgroups |
 
 ## Tests

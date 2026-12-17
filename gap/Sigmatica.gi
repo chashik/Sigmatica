@@ -3,8 +3,8 @@
 ##  Sigmatica.gi: implementations
 ##
 ##  [CM] A. A. Chagochkin, V. I. Murashka, Recognising sigma-supersoluble
-##       permutation groups: a criterion without a chief series and least
-##       partitions (manuscript, 2026).
+##       permutation groups: least partitions and a criterion without a chief
+##       series (manuscript, 2026).
 ##  [Mu] V. I. Murashka, Computing sigma-properties of finite groups in
 ##       polynomial time, Comm. Algebra 53 (2025).
 ##
@@ -13,7 +13,7 @@
 ##  helpers (not exported)
 ##
 
-# check sigma and return its trace on pi(G): the nonempty sets b cap pi(G)
+# check sigma and return the nonempty sets b cap pi(G) for b in sigma
 BindGlobal( "SIGMAPROPS_Trace", function( G, sigma )
   local primes, all;
   if not IsList( sigma ) or ForAny( sigma, b -> not IsList( b ) ) then
@@ -188,7 +188,7 @@ function( G )
 end );
 
 #############################################################################
-##  Algorithm 1 of [CM] (Theorem 2, condition (4)): G is strongly
+##  Algorithm 3 of [CM] (Theorem 1, condition (4)): G is strongly
 ##  sigma-supersoluble iff D = G^{N_sigma} is nilpotent and G'G^{p-1} acts
 ##  nilpotently on O_p(D) for every prime p
 ##
@@ -207,7 +207,7 @@ InstallGlobalFunction( IsStronglySigmaSupersoluble, function( G, sigma )
 end );
 
 #############################################################################
-##  Algorithm 3 of [CM] (Theorem 3): the components of the hypergraph on pi(G)
+##  Algorithm 4 of [CM] (Theorem 3): the components of the hypergraph on pi(G)
 ##  whose edges are pi(F) cup pi(G/C_G(F)) for the noncyclic chief factors F
 ##
 InstallMethod( LeastSigmaSupersolublePartition, "chief factors", [ IsGroup ],
@@ -230,7 +230,7 @@ function( G )
 end );
 
 #############################################################################
-##  Algorithm 4 of [CM] (Theorem 4): the least partition of pi(G/Z_U(G)) for
+##  Algorithm 5 of [CM] (Theorem 4): the least partition of pi(G/Z_U(G)) for
 ##  which G/Z_U(G) is sigma-nilpotent [Mu, Theorem 3(1)], with the primes of
 ##  Z_U(G) that do not divide |G/Z_U(G)| as one-element classes
 ##

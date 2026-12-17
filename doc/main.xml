@@ -33,14 +33,14 @@ partitions <M>\sigma</M> for which a group has a given property.
 Every function rests on a proof, named in its manual entry:
 <List>
 <Item>[CM] A. A. Chagochkin, V. I. Murashka, <E>Recognising <M>\sigma</M>-supersoluble
-permutation groups: a criterion without a chief series and least partitions</E>
+permutation groups: least partitions and a criterion without a chief series</E>
 (manuscript, 2026);</Item>
 <Item>[Mu] V. I. Murashka, <E>Computing <M>\sigma</M>-properties of finite groups in
 polynomial time</E>, Comm. Algebra 53 (2025), no. 12.</Item>
 </List>
 A partition <M>\sigma</M> is given as a list of pairwise disjoint lists of primes whose
 union contains the prime divisors of <M>|G|</M>; primes outside <M>\pi(G)</M> are
-ignored, since only the trace of <M>\sigma</M> on <M>\pi(G)</M> matters [CM, Section 1].
+ignored, since only the classes <M>\sigma_i \cap \pi(G)</M> matter [CM, Section 3].
 For the partition into single primes, strongly <M>\sigma</M>-supersoluble groups are
 exactly the supersoluble groups.
 </Section>
@@ -83,7 +83,7 @@ returns <K>true</K> if <A>G</A> is strongly <M>\sigma</M>-supersoluble. The test
 chief series and no centralisers: <A>G</A> is strongly <M>\sigma</M>-supersoluble if and
 only if its <M>\sigma</M>-nilpotent residual <M>D</M> is nilpotent and
 <M>G'G^{p-1}</M> acts nilpotently on the Sylow <M>p</M>-subgroup of <M>D</M> for every
-prime <M>p</M> [CM, Theorem 2, Algorithm 1].
+prime <M>p</M> [CM, Theorem 1, Algorithm 3].
 <Example><![CDATA[
 gap> IsStronglySigmaSupersoluble( SymmetricGroup( 3 ), [ [ 2 ], [ 3 ] ] );
 true
@@ -117,7 +117,7 @@ returns the least partition of <M>\pi(G)</M> for which <A>G</A> is
 <M>\sigma</M>-supersoluble: the connected components of the hypergraph on
 <M>\pi(G)</M> whose edges are the sets <M>\pi(F) \cup \pi(G/C_G(F))</M> for the noncyclic
 chief factors <M>F</M>. <A>G</A> is <M>\sigma</M>-supersoluble exactly for the partitions
-coarser than this one [CM, Theorem 3, Algorithm 3].
+coarser than this one [CM, Theorem 3, Algorithm 4].
 <Example><![CDATA[
 gap> LeastSigmaSupersolublePartition( G );
 [ [ 2, 3, 5 ], [ 7 ], [ 29 ] ]
@@ -131,7 +131,7 @@ gap> LeastSigmaSupersolublePartition( G );
 returns the least partition of <M>\pi(G)</M> for which <A>G</A> is strongly
 <M>\sigma</M>-supersoluble: the least partition for which <M>G/Z_{\mathfrak U}(G)</M> is
 <M>\sigma</M>-nilpotent [Mu, Theorem 3(1)], with the primes dividing only
-<M>|Z_{\mathfrak U}(G)|</M> as one-element classes [CM, Theorem 4, Algorithm 4].
+<M>|Z_{\mathfrak U}(G)|</M> as one-element classes [CM, Theorem 4, Algorithm 5].
 <Example><![CDATA[
 gap> LeastStronglySigmaSupersolublePartition( G );
 [ [ 2, 3, 5 ], [ 7 ], [ 29 ] ]

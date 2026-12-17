@@ -4,7 +4,7 @@
 ##
 ##  A partition sigma is given as a list of pairwise disjoint lists of primes
 ##  whose union contains the prime divisors of the order of the group; primes
-##  outside pi(G) are ignored (only the trace of sigma on pi(G) matters).
+##  outside pi(G) are ignored (only the classes sigma_i cap pi(G) matter).
 ##
 ##  Every algorithm cites the paper that proves it in its manual entry.
 ##
