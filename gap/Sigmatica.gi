@@ -7,6 +7,8 @@
 ##       series (manuscript, 2026).
 ##  [Mu] V. I. Murashka, Computing sigma-properties of finite groups in
 ##       polynomial time, Comm. Algebra 53 (2025).
+##  [Sk] A. N. Skiba, On some results in the theory of finite partially soluble
+##       groups, Commun. Math. Stat. 4 (2016).
 ##
 
 #############################################################################
@@ -93,6 +95,44 @@ BindGlobal( "SIGMAPROPS_ActsNilpotently", function( P, A )
     X := Y;
   od;
   return true;
+end );
+
+# every class of sigma is a single prime: both sigma-classes are then the
+# supersoluble groups [Sk, Section 5.3], [CM, Section 2]
+BindGlobal( "SIGMAPROPS_IsFinest", function( sigma )
+  return IsList( sigma ) and ForAll( sigma, b -> IsList( b ) and Length( b ) = 1 );
+end );
+
+# supersolubility by [CM, Corollary 2(3)]: G^N is nilpotent and G'G^(p-1) acts
+# nilpotently on O_p(G^N) for every prime p; G^N is the last term of the lower
+# central series.  Solubility is tested first, as GAP does: a soluble permutation
+# group then gets a pcgs, so |G|, commutator subgroups and Sylow subgroups are
+# found without a general stabiliser chain; nilpotency is tested only after it
+# (before it, the test would compute |G| the expensive way).
+BindGlobal( "SIGMAPROPS_IsSupersoluble", function( G )
+  local D, E, p;
+  if not IsSolvableGroup( G ) then return false; fi;
+  if IsNilpotentGroup( G ) then return true; fi;
+  D := G;
+  repeat
+    E := D;
+    D := CommutatorSubgroup( E, G );
+  until Size( D ) = Size( E );
+  if not IsNilpotentGroup( D ) then return false; fi;
+  for p in PrimeDivisors( Size( D ) ) do
+    if not SIGMAPROPS_ActsNilpotently( SylowSubgroup( D, p ),
+             SIGMAPROPS_DerivedTimesPowers( G, p ) ) then
+      return false;
+    fi;
+  od;
+  return true;
+end );
+
+# the fast route for sigma of single primes: check sigma once solubility is known
+BindGlobal( "SIGMAPROPS_IsSupersolubleChecked", function( G, sigma )
+  IsSolvableGroup( G );
+  SIGMAPROPS_Trace( G, sigma );
+  return SIGMAPROPS_IsSupersoluble( G );
 end );
 
 # the least partition of pi(G/K) for which G/K is sigma-nilpotent [Mu, Thm 3(1)]:
@@ -194,6 +234,9 @@ end );
 ##
 InstallGlobalFunction( IsStronglySigmaSupersoluble, function( G, sigma )
   local D, p;
+  if SIGMAPROPS_IsFinest( sigma ) then
+    return SIGMAPROPS_IsSupersolubleChecked( G, sigma );
+  fi;
   D := SigmaNilpotentResidual( G, sigma );
   if IsTrivial( D ) then return true; fi;
   if not IsNilpotentGroup( D ) then return false; fi;
@@ -247,6 +290,9 @@ end );
 ##  sigma-supersolubility by Theorem 3, condition (3) of [CM]
 ##
 InstallGlobalFunction( IsSigmaSupersoluble, function( G, sigma )
+  if SIGMAPROPS_IsFinest( sigma ) then
+    return SIGMAPROPS_IsSupersolubleChecked( G, sigma );
+  fi;
   return SIGMAPROPS_IsFiner( LeastSigmaSupersolublePartition( G ),
                              SIGMAPROPS_Trace( G, sigma ) );
 end );

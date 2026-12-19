@@ -1,5 +1,6 @@
 # Tests of Sigmatica: worked examples, then every function against an
-# implementation from the definitions on all groups of order at most 60.
+# implementation from the definitions on all groups of order at most 60, and
+# the route for single primes against IsSupersolvableGroup up to order 100.
 gap> START_TEST( "sigmatica.tst" );
 
 # the tests use the Small Groups library, which the package itself does not need
@@ -81,4 +82,22 @@ gap> for n in [ 2 .. 60 ] do for k in [ 1 .. NumberSmallGroups( n ) ] do
 >   od; od; od;
 gap> [ groups, pairs, bad ];
 [ 311, 591, 0 ]
+
+# The route for partitions into single primes ([CM, Corollary 2]) against GAP's
+# IsSupersolvableGroup: all groups of order 61 to 100 as permutation groups,
+# both tests, and insoluble groups.
+gap> bad := 0;; groups := 0;;
+gap> for n in [ 61 .. 100 ] do for k in [ 1 .. NumberSmallGroups( n ) ] do
+>   P := SmallGroup( n, k ); r := IsSupersolvableGroup( P ); groups := groups + 1;
+>   G := Image( IsomorphismPermGroup( P ) );
+>   if IsStronglySigmaSupersoluble( G, s1( G ) ) <> r then bad := bad + 1; fi;
+>   G := Image( IsomorphismPermGroup( P ) );
+>   if IsSigmaSupersoluble( G, s1( G ) ) <> r then bad := bad + 1; fi;
+>   od; od;
+gap> [ groups, bad ];
+[ 736, 0 ]
+gap> List( [ AlternatingGroup( 5 ), SymmetricGroup( 5 ), PSL( 2, 7 ),
+>   DirectProduct( AlternatingGroup( 5 ), CyclicGroup( IsPermGroup, 3 ) ) ],
+>   G -> [ IsStronglySigmaSupersoluble( G, s1( G ) ), IsSigmaSupersoluble( G, s1( G ) ) ] );
+[ [ false, false ], [ false, false ], [ false, false ], [ false, false ] ]
 gap> STOP_TEST( "sigmatica.tst" );

@@ -11,7 +11,7 @@ SetPackageInfo( rec(
 PackageName := "Sigmatica",
 Subtitle := "Algorithms for sigma-properties of finite groups",
 Version := "0.1.0-dev",
-Date := "07/12/2026", # dd/mm/yyyy format
+Date := "19/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
