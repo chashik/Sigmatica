@@ -5,7 +5,7 @@
 <TitlePage>
   <Title>The <Package>Sigmatica</Package> package</Title>
   <Subtitle>Algorithms for <M>\sigma</M>-properties of finite groups</Subtitle>
-  <Version>Version 0.1.0-dev</Version>
+  <Version>Version 0.1.0</Version>
   <Author>A. A. Chagochkin</Author>
   <Date>7 December 2026</Date>
   <Copyright>&copyright; 2026 A. A. Chagochkin.
@@ -41,11 +41,11 @@ polynomial time</E>, Comm. Algebra 53 (2025), no. 12;</Item>
 groups</E>, Commun. Math. Stat. 4 (2016).</Item>
 </List>
 A partition <M>\sigma</M> is given as a list of pairwise disjoint lists of primes whose
-union contains the prime divisors of <M>|G|</M>; primes outside <M>\pi(G)</M> are
-ignored, since only the classes <M>\sigma_i \cap \pi(G)</M> matter [CM, Section 3].
+union contains the prime divisors of <M>|G|</M>. Primes outside <M>\pi(G)</M> are
+ignored, since only the classes <M>\sigma_i \cap \pi(G)</M> matter [CM, Section 2].
 For the partition into single primes, the <M>\sigma</M>-supersoluble and the strongly
 <M>\sigma</M>-supersoluble groups are both exactly the supersoluble groups [Sk, Section 5.3],
-[CM, Section 2]; for such a partition both tests below use a faster route.
+[CM, Section 2], and for such a partition both tests below use a faster route.
 </Section>
 
 </Chapter>
@@ -92,7 +92,7 @@ If every class of <A>sigma</A> is a single prime, the test decides supersolubili
 [CM, Corollary 2]: it first checks that <A>G</A> is soluble (so that a soluble permutation
 group gets a polycyclic generating sequence and <M>|G|</M> is found without a general
 stabiliser chain), returns <K>true</K> for a nilpotent group, and then takes the nilpotent
-residual <M>G^{\mathfrak N}</M> as the last term of the lower central series; <A>G</A> is
+residual <M>G^{\mathfrak N}</M> as the last term of the lower central series. Then <A>G</A> is
 supersoluble if and only if <M>G^{\mathfrak N}</M> is nilpotent and <M>G'G^{p-1}</M> acts
 nilpotently on its Sylow <M>p</M>-subgroups.
 <Example><![CDATA[

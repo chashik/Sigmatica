@@ -14,7 +14,7 @@ by several groups in Belarus, China, Spain, Italy and elsewhere.
 
 Most of this theory is structural. Its computational side is young: V. I. Murashka asked which σ-properties of a
 permutation group can be checked in polynomial time for a given σ, and for which of them the least suitable partition σ
-can be found (Problem 1 in *Computing σ-properties of finite groups in polynomial time*, Comm. Algebra, 2025); further
+can be found (Problem 1 in *Computing σ-properties of finite groups in polynomial time*, Comm. Algebra, 2025). Further
 open problems on σ-properties are listed in A. N. Skiba's survey (Commun. Math. Stat. 4 (2016), §7). Sigmatica
 is meant to collect algorithms that answer such questions:
 
@@ -28,7 +28,7 @@ to check examples, test conjectures and reproduce the computations of the papers
 open problems on classes and formations of finite groups posed in the Gomel school. The aim is inclusion in the GAP
 distribution.
 
-**Status:** development version 0.1.0-dev: recognition of σ-supersoluble and strongly σ-supersoluble groups, their
+**Status:** version 0.1.0: recognition of σ-supersoluble and strongly σ-supersoluble groups, their
 least partitions, the supersoluble hypercentre and the σ-nilpotent residual (see the manual). The roadmap and the rules for what may enter are in
 [DEVELOPMENT.md](DEVELOPMENT.md).
 
@@ -62,4 +62,4 @@ gap -q --packagedirs .. makedoc.g </dev/null
 
 ## Licence
 
-GNU General Public License, version 2 or (at your option) any later version; see `LICENSE`.
+GNU General Public License, version 2 or (at your option) any later version. See `LICENSE`.
